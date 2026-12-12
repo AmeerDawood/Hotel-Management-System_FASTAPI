@@ -1,0 +1,79 @@
+{% extends "base.html" %} {% block title %}Edit Booking - Hotel Management{%
+endblock %} {% block content %}
+<div class="mx-auto" style="max-width: 600px">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <h4 class="card-title mb-3">Edit Booking #{{ booking.id }}</h4>
+      {% if error %}
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+      {% endif %}
+      <form action="/bookings/edit/{{ booking.id }}" method="post">
+        <div class="mb-3">
+          <label class="form-label">Room</label>
+          <select name="room_id" class="form-select" required>
+            {% for room in rooms %}
+            <option
+              value="{{ room.id }}"
+              {%
+              if
+              room.id=""
+              ="booking.room_id"
+              %}selected{%
+              endif
+              %}
+            >
+              {{ room.room_number }} ({{ room.room_type }})
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Guest</label>
+          <select name="guest_id" class="form-select" required>
+            {% for guest in guests %}
+            <option
+              value="{{ guest.id }}"
+              {%
+              if
+              guest.id=""
+              ="booking.guest_id"
+              %}selected{%
+              endif
+              %}
+            >
+              {{ guest.full_name }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label">Check-in Date</label>
+            <input
+              type="date"
+              name="check_in"
+              class="form-control"
+              value="{{ booking.check_in }}"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Check-out Date</label>
+            <input
+              type="date"
+              name="check_out"
+              class="form-control"
+              value="{{ booking.check_out }}"
+              required
+            />
+          </div>
+        </div>
+        <div class="d-flex justify-content-between">
+          <a href="/bookings" class="btn btn-secondary">Cancel</a>
+          <button type="submit" class="btn btn-success">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

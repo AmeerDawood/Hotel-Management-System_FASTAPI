@@ -1,0 +1,96 @@
+{% extends "base.html" %} {% block title %}Edit Room - Hotel Management{%
+endblock %} {% block content %}
+<div class="mx-auto" style="max-width: 600px">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <h4 class="card-title mb-3">Edit Room #{{ room.room_number }}</h4>
+      <form action="/rooms/edit/{{ room.id }}" method="post">
+        <div class="mb-3">
+          <label class="form-label">Room Number</label>
+          <input
+            type="text"
+            name="room_number"
+            class="form-control"
+            value="{{ room.room_number }}"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Room Type</label>
+          <select name="room_type" class="form-select" required>
+            <option
+              value="Single"
+              {%
+              if
+              room.room_type=""
+              ="Single"
+              %}selected{%
+              endif
+              %}
+            >
+              Single
+            </option>
+            <option
+              value="Double"
+              {%
+              if
+              room.room_type=""
+              ="Double"
+              %}selected{%
+              endif
+              %}
+            >
+              Double
+            </option>
+            <option
+              value="Suite"
+              {%
+              if
+              room.room_type=""
+              ="Suite"
+              %}selected{%
+              endif
+              %}
+            >
+              Suite
+            </option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Price / Night</label>
+          <input
+            type="number"
+            name="price_per_night"
+            class="form-control"
+            min="1"
+            value="{{ room.price_per_night }}"
+            required
+          />
+        </div>
+        <div class="form-check mb-4">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            name="is_available"
+            value="true"
+            id="availableCheck"
+            {%
+            if
+            room.is_available
+            %}checked{%
+            endif
+            %}
+          />
+          <label class="form-check-label" for="availableCheck">
+            Available for Booking
+          </label>
+        </div>
+        <div class="d-flex justify-content-between">
+          <a href="/rooms" class="btn btn-secondary">Cancel</a>
+          <button type="submit" class="btn btn-success">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
