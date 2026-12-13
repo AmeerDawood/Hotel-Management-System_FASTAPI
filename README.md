@@ -11,7 +11,7 @@ A full-stack CRUD web application built with **FastAPI**, **SQLAlchemy**, **Jinj
 <img width="1360" height="602" alt="image" src="https://github.com/user-attachments/assets/e75b46ed-2dc7-4ca1-ae8e-55cae3ce9d4c" />
 <img width="1359" height="598" alt="image" src="https://github.com/user-attachments/assets/cde5bd61-fc6a-4d38-9ea9-2c1523df7028" />
 
-#API Responses:
+# API Responses:
 <img width="1359" height="598" alt="image" src="https://github.com/user-attachments/assets/a286929c-5175-4578-8eac-4a7eb15e4144" />
 
 ## Run Locally
